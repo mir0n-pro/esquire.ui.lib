@@ -8,6 +8,7 @@
 */
 import { EsqObjectKindFactory } from '../../api/EsqObjectKindFactory';
 import { EsqObjectKind } from '../../api/EsqObjectKind';
+import { of } from 'rxjs';
 
 describe('EsqObjectKindFactory', () => {
 
@@ -89,6 +90,26 @@ describe('EsqObjectKindFactory', () => {
             var node = { kind: new EsqObjectKind({ id: 20, childKinds: [34] }) } as any;
             var result = EsqObjectKindFactory.getAllowedChildTypes(node);
             expect(result).toEqual([]);
+        });
+    });
+
+    describe('init()', () => {
+        it('declares the dictionary families before it reads the kinds', async () => {
+            const api: any = {
+                esquireKinds: () => of({
+                    bizFamilies: ['dictfam'],
+                    kinds: [
+                        { id: 50, name: 'cacct', dictfam: true, address: true },
+                        { id: 20, name: 'organization', org: true, dictfam: false },
+                    ],
+                }),
+            };
+            await EsqObjectKindFactory.init(api, null);
+
+            expect(EsqObjectKind.getDeclaredBizFamilies()).toContain('dictfam');
+            expect(EsqObjectKindFactory.instanceOf(50).inFamily('dictfam')).toBeTrue();
+            expect(EsqObjectKindFactory.instanceOf(20).inFamily('dictfam')).toBeFalse();
+            expect(EsqObjectKindFactory.instanceOf(20).inFamily(EsqObjectKind.FAMILY_ORG)).toBeTrue();
         });
     });
 });

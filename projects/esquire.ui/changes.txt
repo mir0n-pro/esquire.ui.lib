@@ -2,6 +2,15 @@ Esquire Frameworks(tm) 2.0
 esquire.ui node.js library of components
 
 
+12/14/2026 mir0n  v2.0.5 -- the domain out of the library: the biz family in place of acct
+api\EsqObjectKind.ts
+  - acct removed; the biz family: FAMILY_ORG, FAMILY_USR, FAMILY_BIZ, declareBizFamily(),
+    getDeclaredBizFamilies(), bizFamily (a declared family set true in the kind's JSON), inFamily()
+api\EsqObjectKindFactory.ts
+  - init() reads the kinds dictionary { bizFamilies, kinds }: declares the biz families, then loads the kinds
+explorer\flatTree\components\EsqSelectEntityDialog.scss
+  - esq-select-acct-dialog removed from the host element rules
+
 09/05/2026 mir0n  v1.2.15 -- the Access Profile activation note
 components\EsqAccessProfileDialog.ts
   - activationNote signal + ACTIVATION_NOTE; onSave() reads the pre-save connect flag

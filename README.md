@@ -5,9 +5,26 @@ Angular UI component library for the **Esquire backoffice framework** — a syst
 business entities in a tree: organizations, users, accounts. Covers the classic backoffice
 feature set: entity management, permissions, onboarding, accounting operations.
 
-## v1.2.11 — complete (07/25/2026)
+## v2.0.5: complete (12/14/2026)
 
-Fix: the entity **Details** dialog now closes on **Esc** for an editable entity even without a preceding Tab -- so keyboard dismissal works the moment the dialog opens.
+The first release of the library's 2.0 line. It names no business domain.
+
+- An entity kind no longer has an account flag. A kind is in a family: organization, user, or a business
+  family. The server's kinds dictionary declares the business families, and the host app asks
+  `inFamily(name)` with a name it keeps as its own constant.
+- The kinds arrive from the server as one dictionary: the declared families, then the kinds. It is the shape
+  of the server's own kinds file.
+- The account picker's styles moved from the library to the host app.
+
+## v1.2.15: complete (09/05/2026)
+
+The Access Profile dialog shows an activation note after a save.<br>
+[More Details: v1.2.15 README](https://github.com/mir0n-pro/esquire.ui.lib/tree/release/v1.2.15?tab=readme-ov-file)
+
+## v1.2.11: complete (07/25/2026)
+
+The Details dialog closes on Esc for an editable entity, with no Tab first.<br>
+[More Details: v1.2.11 README](https://github.com/mir0n-pro/esquire.ui.lib/tree/release/v1.2.11?tab=readme-ov-file)
 
 ## v1.2.3 — complete (05/08/2026)
 
@@ -56,7 +73,18 @@ the same toolbar and context menu without special wiring.
 
 ## Installation
 
-The package is published to **GitHub Packages**.
+Two lines of the library live in this repository. The 2.0 line is on branch `develop2`, and the 1.2 line is
+on branch `develop`. Each branch carries its package as a file, `pkg/mir0n-pro-esquire.ui-latest.tgz`, next to
+the file of each released version. A host app installs it by that file's address:
+
+```
+npm install https://github.com/mir0n-pro/esquire.ui.lib/raw/refs/heads/develop2/pkg/mir0n-pro-esquire.ui-latest.tgz
+```
+
+The address does not change from one version to the next. The cost: a host app gets whatever the branch holds
+at install time, and its lock file records which one it got.
+
+The package can also be published to **GitHub Packages** (see Publishing below), and installed from there:
 
 ```
 npm install @mir0n-pro/esquire.ui --registry https://npm.pkg.github.com
@@ -87,7 +115,7 @@ Core model, interfaces, and utilities. No Angular components — safe to import 
 | `EsqExplorerCallApi` | Interface: explorer ↔ host communication contract |
 | `EsqTreeNode` | Tree node model with Angular signals (loading, expanded, selected…) |
 | `EsqTreeNodeDto` | Server-side DTO for tree nodes |
-| `EsqObjectKind` | Entity kind descriptor (icon, flags: acct, org, user…) |
+| `EsqObjectKind` | Entity kind descriptor (icon, org and user flags, the family the host declares) |
 | `EsqObjectKindFactory` | Kind registry — `init()`, `normalize()`, `instanceOf()` |
 | `EsqAccessProfile` | User permissions model with role/command guards |
 | `EsqEntityDictionary` | Dictionary of field descriptors for a dialog tab |

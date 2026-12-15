@@ -1,7 +1,7 @@
 /*
 *  Esquire frameworks (tm)
 *
-*  Copyright(c) 2001, 2025 mir0n&co www.mir0n.me
+*  Copyright(c) 2001, 2026 mir0n&co www.mir0n.pro
 *  mailto:mir0n.the.programmer@gmail.com
 *
 *  History:
@@ -9,7 +9,6 @@
 
 /* Layout applied to any host element using this template */
 esq-select-entity-dialog,
-esq-select-acct-dialog,
 esq-move-dialog {
   display: flex;
   flex-direction: column;
@@ -76,7 +75,6 @@ esq-move-dialog {
 
 /* Select button border for dialogs using this template */
 esq-select-entity-dialog,
-esq-select-acct-dialog,
 esq-move-dialog {
   mat-dialog-actions button:first-child {
     border: 1px solid #888;

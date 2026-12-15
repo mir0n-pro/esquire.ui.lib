@@ -107,7 +107,9 @@ with them**:
 
 - `commands[]` — which toolbar/context-menu items appear for a node of this kind
 - `childKinds[]` — which kinds may be created as children (drives the New submenu)
-- `org` / `usr` / `acct` flags — category routing (affects permission checks and REST endpoint selection)
+- `org` / `usr` flags and the biz family: `inFamily(name)` says if a kind is in a family. The kinds
+  dictionary declares the biz families (`bizFamilies`, above the kinds), and the library reads each one as a
+  true/false field of a kind. The host keeps the family name as its own constant
 - `icon` — image shown in the tree and dialog headers
 - `title` / `plural` — display names
 
@@ -169,15 +171,15 @@ REST endpoints.
 | `esquireEntityNode(kind, id?, name?)` | `GET /esq-enode` | Load a single tree node by entity id |
 | `esquireDictionary(kind)` | `GET /esq-dict` | Load field dictionary for a dialog |
 | `esquireKey(id?)` | `GET /esq-key` | Load access profile |
-| `esquireKinds()` | `GET /esq-kinds` | Load entity kind registry from server |
+| `esquireKinds()` | `GET /esq-kinds` | Load the kinds dictionary (`bizFamilies`, `kinds`) from server |
 | `esquireCmdSave(kind, id, body)` | `POST /esq-cmd-save` | Save entity fields |
 | `esquireKeySave(id, body)` | `POST /esq-key-save` | Save access profile fields |
 | `esquireCmdNew(kind, parentId, body)` | `POST /esq-new` | Create entity under parent |
 | `esquireCmdDel(kind, id)` | `POST /esq-del` | Delete entity |
 | `esquireCmdMove(kind, id, distId)` | `POST /esq-move` | Move entity to new parent |
 
-> The host routes acct-kind entities to separate endpoints when needed
-> (e.g. `/esq-anew`, `/esq-adel`) — the library itself is endpoint-agnostic.
+> The library knows no domain endpoint. A host command handler (`registerHandler`) calls the
+> host's own endpoints.
 
 ---
 
@@ -192,7 +194,8 @@ Every entity in the tree has a numeric **kind** that drives all rendering and pe
 | `id` | `number` | Kind id. Even ids = primary; odd = link-variant (same entity, different tree position) |
 | `name` | `string` | Machine name |
 | `title` / `plural` | `string` | Display name (singular / plural) |
-| `org` / `usr` / `acct` | `boolean` | Category flags |
+| `org` / `usr` | `boolean` | The framework's families |
+| `bizFamily` | `string \| null` | The kind's biz family, one the host declared; ask `inFamily(name)` |
 | `icon` | `string` | Path to icon image |
 | `detailed` | `boolean` | Whether this kind has a details dialog |
 | `childKinds` | `number[]` | Kinds that may be created as children (drives New submenu) |
@@ -200,8 +203,9 @@ Every entity in the tree has a numeric **kind** that drives all rendering and pe
 
 **`EsqObjectKindFactory` — static registry:**
 
-- `init(api, localKinds)` — called once at app startup. Loads kinds from `esquireKinds()`,
-  then merges locally-defined overrides (icons, listHeaders). Call before rendering the tree.
+- `init(api, localKinds)` — called once at app startup. Reads the dictionary from `esquireKinds()`
+  (`{ bizFamilies, kinds }`, the kinds file shape): it declares the biz families first, then loads the
+  kinds and merges locally-defined overrides (icons, listHeaders). Call before rendering the tree.
 - `instanceOf(kind)` — returns the `EsqObjectKind` for a numeric id.
 - `normalize(kind)` — rounds down to even: `Math.floor(kind / 2) * 2`. Use this before any
   REST call; link-variant (odd) kinds must be normalized to their primary before hitting the server.

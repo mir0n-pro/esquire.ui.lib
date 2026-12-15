@@ -16,7 +16,7 @@ describe('EsqObjectKind', () => {
             expect(kind.id).toBe(-1);
             expect(kind.name).toBe('unknown');
             expect(kind.org).toBeFalse();
-            expect(kind.acct).toBeFalse();
+            expect(kind.bizFamily).toBeNull();
             expect(kind.commands).toEqual([]);
             expect(kind.childKinds).toEqual([]);
         });
@@ -24,7 +24,7 @@ describe('EsqObjectKind', () => {
         it('maps JSON fields correctly', () => {
             var kind = new EsqObjectKind({
                 id: 20, name: 'organization', title: 'Organization',
-                org: true, acct: false, icon: 'img/org.ico',
+                org: true, icon: 'img/org.ico',
                 commands: ['default', 'new'], childKinds: [34, 50],
             });
             expect(kind.id).toBe(20);
@@ -34,6 +34,51 @@ describe('EsqObjectKind', () => {
             expect(kind.icon).toBe('img/org.ico');
             expect(kind.commands).toEqual(['default', 'new']);
             expect(kind.childKinds).toEqual([34, 50]);
+        });
+    });
+
+    describe('biz family', () => {
+        beforeAll(() => {
+            EsqObjectKind.declareBizFamily('fam');
+        });
+
+        it('reads a declared family set true', () => {
+            const kind: EsqObjectKind = new EsqObjectKind({ id: 50, fam: true, address: true });
+            expect(kind.bizFamily).toBe('fam');
+            expect(kind.inFamily('fam')).toBeTrue();
+            expect(kind.inFamily(EsqObjectKind.FAMILY_BIZ)).toBeTrue();
+            expect(kind.inFamily(EsqObjectKind.FAMILY_ORG)).toBeFalse();
+        });
+
+        it('reads no family from a declared family set false', () => {
+            const kind: EsqObjectKind = new EsqObjectKind({ id: 20, org: true, fam: false });
+            expect(kind.bizFamily).toBeNull();
+            expect(kind.inFamily('fam')).toBeFalse();
+            expect(kind.inFamily(EsqObjectKind.FAMILY_BIZ)).toBeFalse();
+            expect(kind.inFamily(EsqObjectKind.FAMILY_ORG)).toBeTrue();
+        });
+
+        it('reads no family from an undeclared true field', () => {
+            const kind: EsqObjectKind = new EsqObjectKind({ id: 52, other: true });
+            expect(kind.bizFamily).toBeNull();
+            expect(kind.inFamily('other')).toBeFalse();
+        });
+
+        it('refuses the framework names as a biz family', () => {
+            expect(() => EsqObjectKind.declareBizFamily(EsqObjectKind.FAMILY_ORG)).toThrowError();
+            expect(() => EsqObjectKind.declareBizFamily(EsqObjectKind.FAMILY_USR)).toThrowError();
+            expect(() => EsqObjectKind.declareBizFamily(EsqObjectKind.FAMILY_BIZ)).toThrowError();
+        });
+
+        it('keeps one entry for a name declared twice', () => {
+            EsqObjectKind.declareBizFamily('fam');
+            let count: number = 0;
+            for (const family of EsqObjectKind.getDeclaredBizFamilies()) {
+                if (family == 'fam') {
+                    count++;
+                }
+            }
+            expect(count).toBe(1);
         });
     });
 

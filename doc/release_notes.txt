@@ -1,5 +1,11 @@
 esquire.ui node.js library of components
 
+v2.0.5-2612.1423 v2.0.5 -- the 2.0 line of the library: the domain out of the library
+   :Refactoring: an object kind names no account; a kind is in a biz family, which the kinds dictionary declares
+   :Refactoring: the account picker's styles left the library for the host
+   :Config: version 2.0.5, package on branch develop2
+   :Doc: README.md, doc\esquire.ui-details.md, doc\permissions.md
+
 v1.2.15-2609.0523 v1.2.15 -- the Access Profile dialog reports what activation note
 
 v1.2.11-2607.0600 v1.2.11 -- Details dialog closes on Esc for an editable entity without a preceding Tab

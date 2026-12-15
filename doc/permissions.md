@@ -37,7 +37,7 @@ The permission system is layered: **authentication** (Keycloak) → **server-iss
 | 1     | `CMD_MOVE`      | Move (same as update) |
 | 2     | `CMD_DELETE`    | Delete       |
 | 3     | `CMD_KEY`       | Security keys |
-| 4     | `CMD_ACCT`      | Accounting   |
+| 4 and up | the host's own | Added by the host: `EsqAccessProfile.addFlagIndex(cmd, index)` |
 
 ### EsqAccessProfile
 `src/esquire.ui/api/EsqAccessProfile.ts`
@@ -66,8 +66,10 @@ CMD_NEW     = "new"       → flag index 0 (create)
 CMD_MOVE    = "move"      → flag index 1 (update)
 CMD_DELETE  = "delete"    → flag index 2 (delete)
 CMD_KEY     = "key"       → flag index 3 (security keys)
-CMD_ACCT    = "acct"      → flag index 4 (accounting)
 ```
+
+A command of the host (a domain command) is not in the library. The host adds its flag index with
+`EsqAccessProfile.addFlagIndex(cmd, index)`.
 
 ---
 

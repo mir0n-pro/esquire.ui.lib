@@ -1,7 +1,7 @@
 /**
 *  Esquire frameworks (tm)
 *
-*  Copyright(c) 2001, 2025 mir0n&co www.mir0n.me
+*  Copyright(c) 2001, 2026 mir0n&co www.mir0n.pro
 *  mailto:mir0n.the.programmer@gmail.com
 *
 * History :
@@ -19,6 +19,8 @@
 * 04/13/2026 mir0n  init() registers locally-defined kinds absent from server response
 * 04/15/2026 mir0n  pass kind title from server response
 * 05/07/2026 mir0n  normalize(): Clear the lowest bit : rounds odd kinds down to their canonical even.
+* 12/14/2026 mir0n  v2.0.5 -- init() reads the kinds dictionary { bizFamilies, kinds }: declares the biz families,
+*                   then loads the kinds
 */
 
 import {EsqTreeNode} from "./EsqTreeNode";
@@ -87,8 +89,13 @@ export class EsqObjectKindFactory {
           //    this.kinds = kinds.map(k => k);
           //}
           if (api) {
-              const data = await firstValueFrom(api.esquireKinds());
-              const src: any[] = (data as any[]) ?? [];
+              const data: any = await firstValueFrom(api.esquireKinds());
+              const families: string[] = data?.bizFamilies ?? [];
+              //xxx: the families first: a kind reads only a declared family from its fields
+              for (const family of families) {
+                  EsqObjectKind.declareBizFamily(family);
+              }
+              const src: any[] = data?.kinds ?? [];
               src.forEach(k => {
                   var kind: EsqObjectKind = new EsqObjectKind(k);
                   if (kinds) {
