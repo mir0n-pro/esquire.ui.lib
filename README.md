@@ -5,7 +5,7 @@ Angular UI component library for the **Esquire backoffice framework** — a syst
 business entities in a tree: organizations, users, accounts. Covers the classic backoffice
 feature set: entity management, permissions, onboarding, accounting operations.
 
-## v2.0.5: complete (12/14/2026)
+## v2.0.5: complete (12/15/2026)
 
 The first release of the library's 2.0 line. It names no business domain.
 
